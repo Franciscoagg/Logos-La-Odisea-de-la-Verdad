@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logos: La Odisea de la Verdad - Tratado Integral</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #0ea5e9;
+            --deep-navy: #020617;
+            --mid-blue: #0f172a;
+            --soft-cyan: #22d3ee;
+            --glass-bg: rgba(7, 10, 25, 0.98);
+            --border-blue: rgba(14, 165, 233, 0.3);
+        }
+
+        body {
+            background-color: var(--deep-navy);
+            color: #f1f5f9;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+        }
+
+        h1, h2, h3, h4 { font-family: 'Cinzel', serif; }
+        .font-serif-text { font-family: 'Lora', serif; }
+
+        .book-container {
+            display: flex;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 380px;
+            background: rgba(2, 6, 23, 0.99);
+            border-right: 1px solid var(--border-blue);
+            display: flex;
+            flex-direction: column;
+            padding: 3rem;
+            z-index: 50;
+        }
+
+        .nav-item {
+            padding: 1.2rem;
+            margin-bottom: 0.6rem;
+            border-radius: 0.75rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            color: #64748b;
+            font-size: 0.8rem;
+            border: 1px solid transparent;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .nav-item:hover {
+            background: rgba(14, 165, 233, 0.1);
+            color: var(--soft-cyan);
+            padding-left: 1.8rem;
+        }
+
+        .nav-item.active {
+            background: rgba(14, 165, 233, 0.15);
+            color: white;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 20px rgba(14, 165, 233, 0.15);
+        }
+
+        /* Content Area */
+        .content-area {
+            flex: 1;
+            overflow-y: auto;
+            scroll-behavior: smooth;
+            padding: 6rem;
+            background: radial-gradient(circle at top right, rgba(14, 165, 233, 0.08), transparent);
+        }
+
+        .chapter {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: none;
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        .chapter.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Elements */
+        .image-box {
+            width: 100%;
+            margin: 4rem 0;
+            border-radius: 2rem;
+            overflow: hidden;
+            border: 2px solid var(--border-blue);
+            background: #000;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.7);
+        }
+
+        .image-box img {
+            width: 100%;
+            height: auto;
+            max-height: 600px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .image-placeholder-info {
+            padding: 4rem;
+            text-align: center;
+            color: var(--soft-cyan);
+            border: 2px dashed var(--border-blue);
+            border-radius: 2rem;
+            margin: 4rem 0;
+        }
+
+        .image-caption {
+            width: 100%;
+            padding: 1.5rem;
+            background: rgba(10, 10, 12, 0.95);
+            color: var(--soft-cyan);
+            font-size: 0.95rem;
+            font-style: italic;
+            text-align: center;
+            border-top: 1px solid var(--border-blue);
+        }
+
+        .math-block {
+            background: rgba(0,0,0,0.5);
+            padding: 3rem;
+            border-radius: 2.5rem;
+            border-left: 8px solid var(--primary-blue);
+            margin: 3rem 0;
+            font-family: 'Times New Roman', serif;
+            text-align: center;
+        }
+
+        .analysis-card {
+            background: rgba(14, 165, 233, 0.04);
+            border-left: 4px solid var(--primary-blue);
+            padding: 3.5rem;
+            border-radius: 0 2.5rem 2.5rem 0;
+            margin: 4rem 0;
+        }
+
+        strong { color: white; font-weight: 700; }
+        
+        .content-area::-webkit-scrollbar { width: 10px; }
+        .content-area::-webkit-scrollbar-track { background: var(--deep-navy); }
+        .content-area::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 10px; }
+        .content-area::-webkit-scrollbar-thumb:hover { background: var(--primary-blue); }
+
+        /* =========================================
+           ADAPTACIÓN PARA CELULARES (APP MODE)
+           ========================================= */
+        @media (max-width: 1024px) {
+            .book-container { flex-direction: column; }
+            .sidebar {
+                width: 100%;
+                height: auto;
+                flex-direction: row;
+                padding: 0.5rem;
+                overflow-x: auto;
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                z-index: 100;
+                border-right: none;
+                border-top: 1px solid var(--border-blue);
+                background: rgba(2, 6, 23, 0.95);
+                backdrop-filter: blur(10px);
+                align-items: center;
+            }
+            .sidebar .mb-14, .sidebar .mt-auto { display: none; }
+            .nav-item {
+                font-size: 0.7rem;
+                padding: 0.8rem 1rem;
+                margin: 0 0.2rem;
+                white-space: nowrap;
+                border-radius: 0.5rem;
+            }
+            .content-area {
+                padding: 2rem 1.5rem;
+                padding-bottom: 100px; /* Espacio para el menú inferior */
+            }
+            h2 { font-size: 2.5rem !important; line-height: 1.2; }
+            .image-box, .analysis-card, .math-block { margin: 2rem 0; padding: 1.5rem; border-radius: 1rem; }
+        }
+
+        /* =========================================
+           ADAPTACIÓN PARA GENERAR PDF (PRINT MODE)
+           ========================================= */
+        @media print {
+            body, .content-area {
+                background: white !important;
+                color: black !important;
+                overflow: visible !important;
+                height: auto !important;
+                display: block !important;
+                padding: 0 !important;
+            }
+            .book-container { display: block; }
+            .sidebar { display: none !important; }
+            
+            .chapter {
+                display: block !important;
+                page-break-after: always;
+                opacity: 1 !important;
+                transform: none !important;
+                animation: none !important;
+                color: black !important;
+                padding: 2rem 0;
+                max-width: 100%;
+            }
+            
+            h2 { color: black !important; font-size: 30pt !important; border-bottom: 2px solid #ccc; padding-bottom: 10px; }
+            h4 { color: #0284c7 !important; }
+            p { color: #333 !important; font-size: 14pt !important; line-height: 1.6; }
+            strong { color: black !important; font-weight: bold; }
+            
+            .blue-gradient-text {
+                background: none !important;
+                -webkit-text-fill-color: black !important;
+                color: black !important;
+            }
+
+            .image-box {
+                border: 1px solid #ccc !important;
+                box-shadow: none !important;
+                page-break-inside: avoid;
+                margin: 2rem 0;
+            }
+            
+            .image-caption {
+                background: #f8f9fa !important;
+                color: #555 !important;
+                border-top: 1px solid #ccc !important;
+            }
+
+            .analysis-card, .math-block {
+                background: #f0f9ff !important;
+                border: 1px solid #0284c7 !important;
+                border-left: 6px solid #0284c7 !important;
+                color: black !important;
+                page-break-inside: avoid;
+                box-shadow: none !important;
+            }
+
+            .text-zinc-300, .text-zinc-400, .text-white { color: #222 !important; }
+            .text-cyan-400, .text-cyan-300, .text-cyan-500 { color: #0284c7 !important; text-shadow: none !important; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="book-container">
+        <!-- Navegación lateral -->
+        <aside class="sidebar">
+            <div class="mb-14 text-center">
+                <h1 class="text-5xl font-bold blue-gradient-text tracking-tighter">LOGOS</h1>
+                <p class="text-[0.65rem] tracking-[0.5em] uppercase text-zinc-500 mt-4 font-bold">La Odisea de la Verdad</p>
+            </div>
+            <nav class="space-y-2 flex lg:flex-col">
+                <div class="nav-item active" onclick="showChapter('intro')">Prólogo</div>
+                <div class="nav-item" onclick="showChapter('mod1')">I. Despertar</div>
+                <div class="nav-item" onclick="showChapter('mod2')">II. La Tierra</div>
+                <div class="nav-item" onclick="showChapter('mod3')">III. El Forjado</div>
+                <div class="nav-item" onclick="showChapter('mod4')">IV. El Crisol</div>
+                <div class="nav-item" onclick="showChapter('mod5')">V. La Historia</div>
+                <div class="nav-item" onclick="showChapter('mod6')">VI. La Unidad</div>
+                <div class="nav-item" onclick="showChapter('mod7')">VII. El Retorno</div>
+            </nav>
+            <div class="mt-auto pt-10 border-t border-slate-800/60">
+                <p class="text-[0.75rem] text-zinc-500 font-serif-text italic text-center leading-relaxed italic">"Buscamos la verdad no para poseerla, sino para ser poseídos por ella."</p>
+            </div>
+        </aside>
+
+        <!-- Área de Contenido -->
+        <main class="content-area">
+
+            <!-- PRÓLOGO -->
+            <div id="intro" class="chapter active">
+                <h2 class="text-6xl font-bold mb-14 text-white">Prólogo: El Anhelo de la Razón</h2>
+                <div class="font-serif-text text-2xl leading-relaxed text-zinc-400 space-y-12 text-justify">
+                    <p>Cualquier alma inquieta que se asome a estas páginas lo hace movida por una fuerza tan antigua como el lenguaje mismo: la necesidad de <strong>dar sentido al aparente caos del universo</strong>. El camino hacia el conocimiento no es una línea recta de certezas acumuladas, sino un periplo dialéctico que atraviesa el asombro, la duda metódica y el silencio de la contemplación.</p>
+                    
+                    <div class="image-box">
+                        <img src="prologo.jpg" alt="Imagen del Prólogo: Ser humano contemplando el cosmos" onerror="this.parentElement.innerHTML='<div class=\'image-placeholder-info\'>Error al cargar prologo.jpg<br><small>Asegúrate de que la imagen está en la misma carpeta que el archivo HTML.</small></div>'">
+                        <div class="image-caption">La Condición Humana: Un puente tendido entre la finitud biológica y el anhelo de lo infinito.</div>
+                    </div>
+
+                    <p>Este tratado no busca imponer un dogma ni ofrecer consuelos fáciles. Su propósito es desvelar la <strong>arquitectura invisible</strong> que sostiene nuestras creencias más profundas. Analizaremos cómo la neurobiología de nuestros ancestros, los cataclismos climáticos, las tragedias geopolíticas de imperios desaparecidos y el rigor de la lógica griega se fundieron en un solo cauce para dar forma a lo que hoy llamamos Civilización.</p>
+                    <p>Invitamos al lector a un ejercicio de <strong>honestidad intelectual</strong>. Despojarnos de los prejuicios para observar las piezas del rompecabezas histórico nos permitirá descubrir que el concepto de "lo sagrado" no es un capricho de la imaginación, sino una estructura necesaria y profunda que otorga orden y propósito a la experiencia humana. Bienvenidos a la búsqueda del <strong>Logos</strong>.</p>
+                </div>
+            </div>
+
+            <!-- MODULO 1 -->
+            <div id="mod1" class="chapter">
+                <span class="text-cyan-500 font-mono tracking-widest text-sm uppercase mb-6 block">Capítulo I</span>
+                <h2 class="text-6xl font-bold mb-14 text-white">El Eco de la Conciencia</h2>
+                <div class="font-serif-text text-xl leading-relaxed text-zinc-300 space-y-12 text-justify">
+                    <p>El nacimiento de la espiritualidad no fue un evento externo, sino una <strong>emergencia neurológica</strong>. Hace más de 100,000 años, el cerebro del <em>Homo sapiens</em> alcanzó una complejidad tal que la mera supervivencia biológica ya no bastaba. La evolución nos dotó de una herramienta de defensa crítica: el <strong>Dispositivo Hiperactivo de Detección de Agencia (HADD)</strong>.</p>
+                    
+                    <div class="analysis-card">
+                        <h4 class="text-cyan-400 font-bold mb-6 text-2xl">La Psicología de la Agencia</h4>
+                        <p class="text-xl">En un entorno de depredación constante, era evolutivamente superior sospechar que un ruido en la maleza era causado por un ser con <strong>intención</strong>. Este sesgo cognitivo, aunque salvó vidas, se desbordó: el ser humano empezó a ver "mentes" en el movimiento de las nubes, en el estruendo del trueno y en la furia del mar. El universo dejó de ser materia inerte para convertirse en un diálogo entre voluntades invisibles.</p>
+                    </div>
+
+                    <div class="image-box">
+                        <img src="capitulo1.jpg" alt="Imagen Capítulo 1: Ritual chamánico" onerror="this.parentElement.innerHTML='<div class=\'image-placeholder-info\'>Error al cargar capitulo1.jpg<br><small>Asegúrate de que la imagen está en la misma carpeta que el archivo HTML.</small></div>'">
+                        <div class="image-caption">El Primer Altar: El chamán paleolítico como el primer tecnólogo del espíritu.</div>
+                    </div>
+
+                    <p>Al unísono, el desarrollo de la <strong>Teoría de la Mente</strong> —la capacidad de entender que otros poseen un mundo interior— permitió proyectar esa consciencia más allá de la piel. El sueño fue el gran revelador. Si un cazador soñaba con su padre fallecido, y en ese estado onírico el padre caminaba y hablaba, la conclusión lógica para la mente primitiva era ineludible: existe un "doble" o esencia separable del cuerpo: el <strong>Anima</strong>.</p>
+                    
+                    <h4 class="text-3xl text-white font-bold mb-8">El Testimonio del Estrato Arqueológico</h4>
+                    <p>No estamos ante suposiciones. En la <strong>Cueva de Shanidar (Irak)</strong>, los hallazgos de entierros neandertales con sedimentos de polen de ocho tipos de flores medicinales demuestran una <strong>compasión trascendental</strong>. No se trataba de deshacerse de un cadáver, sino de despedir a una persona. En <strong>Qafzeh (Israel)</strong>, el uso de ocre rojo desde hace 100,000 años confirma que el ser humano ya utilizaba símbolos para representar la sangre y la vida eterna, desafiando el carácter absoluto de la muerte.</p>
+                </div>
+            </div>
+
+            <!-- MODULO 2 -->
+            <div id="mod2" class="chapter">
+                <span class="text-cyan-500 font-mono tracking-widest text-sm uppercase mb-6 block">Capítulo II</span>
+                <h2 class="text-6xl font-bold mb-14 text-white">El Dictado de la Tierra</h2>
+                <div class="font-serif-text text-xl leading-relaxed text-zinc-300 space-y-12 text-justify">
+                    <p>La fe se volvió sedentaria y organizada cuando el clima terrestre lo exigió. Hace aproximadamente 12,000 años, el planeta sufrió un enfriamiento violento conocido como el <strong>Dryas Reciente</strong>. Este evento climático obligó a las tribus nómadas de la Media Luna Fértil a intervenir en los ciclos de la naturaleza para no perecer. La agricultura fue la respuesta desesperada a una crisis existencial.</p>
+                    
+                    <div class="math-block">
+                        <h4 class="text-cyan-400 font-bold mb-8">Evidencia Paleoclimática</h4>
+                        <math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="text-6xl text-cyan-400 mb-10">
+                            <mi>R</mi> <mo>=</mo> <mfrac><mrow><msup><mi></mi><mn>18</mn></msup><mi>O</mi></mrow><mrow><msup><mi></mi><mn>16</mn></msup><mi>O</mi></mrow></mfrac>
+                        </math>
+                        <p class="text-zinc-500 px-14 text-sm leading-relaxed">A través del análisis del fraccionamiento isotópico del oxígeno en los núcleos de hielo de Groenlandia y la Antártida, la ciencia ha podido reconstruir las variaciones térmicas exactas de este periodo. La caída de la temperatura forzó la domesticación de las semillas y, con ello, la domesticación de los propios dioses.</p>
+                    </div>
+
+                    <p>Con el sedentarismo y el excedente de grano, la religión se transformó en un <strong>sistema de gestión estatal</strong>. Los espíritus difusos se consolidaron en <strong>Dioses Antropomórficos</strong> con jerarquías, familias y deseos. Los <strong>Zigurats</strong> mesopotámicos no eran solo templos; eran el corazón económico de la ciudad, donde el sacerdocio administraba el grano, las deudas y el poder divino del rey. Dios se convirtió en el garante del orden civil y la ley social.</p>
+
+                    <div class="image-box">
+                        <img src="capitulo2.jpg" alt="Imagen Capítulo 2: Zigurat mesopotámico" onerror="this.parentElement.innerHTML='<div class=\'image-placeholder-info\'>Error al cargar capitulo2.jpg<br><small>Asegúrate de que la imagen está en la misma carpeta que el archivo HTML.</small></div>'">
+                        <div class="image-caption">Mesopotamia: La fusión definitiva entre la economía de la semilla y la teología del Estado.</div>
+                    </div>
+
+                    <div class="analysis-card">
+                        <h4 class="text-cyan-400 font-bold mb-6 text-2xl">La Arqueología Literaria: Gilgamesh</h4>
+                        <p class="text-xl">En la tablilla XI de la <strong>Epopeya de Gilgamesh</strong> hallamos el relato del diluvio mucho antes que en la Biblia. El paralelismo es total: la construcción del barco, el calafateo con betún, el envío de aves. Los hebreos no inventaron el mito, lo <strong>redefinieron moralmente</strong>: el diluvio ya no era un capricho divino, sino una respuesta ética a la maldad del mundo.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODULO 3 -->
+            <div id="mod3" class="chapter">
+                <span class="text-cyan-500 font-mono tracking-widest text-sm uppercase mb-6 block">Capítulo III</span>
+                <h2 class="text-6xl font-bold mb-14 text-white">El Forjado del Monoteísmo</h2>
+                <div class="font-serif-text text-xl leading-relaxed text-zinc-300 space-y-12 text-justify">
+                    <p>Para entender el cristianismo actual, debemos situarnos en las cenizas de Jerusalén en el año <strong>586 a.C.</strong> Nabucodonosor II, rey de Babilonia, destruyó el Templo de Salomón y exilió a la élite judía. En el mundo antiguo, la destrucción del templo significaba la derrota del dios local. Sin embargo, los cautivos realizaron un giro teológico sin precedentes en la historia de las religiones.</p>
+                    <p>En lugar de aceptar la superioridad de Marduk (el dios de Babilonia), los profetas hebreos declararon: <strong>"Yahvé es el único Dios soberano del cosmos y ha usado a Babilonia como su herramienta de juicio"</strong>. Aquí nace el monoteísmo estricto: Dios ya no depende de una tierra o de un templo, sino de la conducta moral universal. Dios se volvió inmaterial y trascendente.</p>
+
+                    <div class="image-box">
+                        <img src="capitulo3.jpg" alt="Imagen Capítulo 3: Exilio en Babilonia" onerror="this.parentElement.innerHTML='<div class=\'image-placeholder-info\'>Error al cargar capitulo3.jpg<br><small>Asegúrate de que la imagen está en la misma carpeta que el archivo HTML.</small></div>'">
+                        <div class="image-caption">El Cautiverio: El momento en que una fe tribal se transformó en una religión ética de alcance universal.</div>
+                    </div>
+
+                    <h4 class="text-3xl text-white font-bold mb-8">El Filtro Persa y la Escatología</h4>
+                    <p>Tras la conquista persa, los judíos entraron en contacto con el <strong>Zoroastrismo</strong>. De esta fe persa absorbieron la arquitectura del más allá que heredaría el cristianismo: la guerra cósmica entre el Bien y el Mal, la existencia de ángeles y demonios con jerarquías claras, el Juicio Final y la llegada de un <strong>Salvador (Saoshyant)</strong> nacido de una virgen para purificar el mundo.</p>
+
+                    <div class="analysis-card border-l-cyan-500 bg-navy-950">
+                        <h4 class="text-cyan-400 font-bold mb-6 text-2xl">Moisés y el Mito Fundacional</h4>
+                        <p class="text-xl">La arqueología contemporánea es categórica: no hay rastro de una migración de 2 millones de personas en el Sinaí. El <strong>Éxodo</strong> se entiende hoy como un "mito de origen" redactado durante el exilio para otorgar identidad a un pueblo subyugado. La historia de Moisés en la canasta de juncos es una adaptación de la leyenda de <strong>Sargón de Acad</strong> (2,300 a.C.), utilizada para dar legitimidad divina a un líder fundador.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODULO 4 -->
+            <div id="mod4" class="chapter">
+                <span class="text-cyan-500 font-mono tracking-widest text-sm uppercase mb-6 block">Capítulo IV</span>
+                <h2 class="text-6xl font-bold mb-14 text-white">El Crisol del Logos</h2>
+                <div class="font-serif-text text-xl leading-relaxed text-zinc-300 space-y-12 text-justify">
+                    <p>Mientras Israel escribía su ley moral, Grecia construía la armadura lógica de Occidente. Durante la <strong>Era Axial</strong>, los filósofos griegos realizaron el paso del Mito al <strong>Logos</strong> (la Razón). Sin la influencia griega, el cristianismo jamás habría sido asimilado por el Imperio Romano ni habría desarrollado su teología sistemática.</p>
+                    
+                    <div class="grid lg:grid-cols-2 gap-10 my-12">
+                        <div class="p-10 bg-slate-900 border border-cyan-900/50 rounded-3xl">
+                            <h4 class="text-white font-bold mb-6 text-xl">El Dualismo de Platón</h4>
+                            <p class="text-lg leading-relaxed">Platón estableció que el mundo sensible es una sombra imperfecta del "Mundo de las Ideas". Definió la distinción entre un cuerpo físico corruptible y un <strong>alma inmaterial y eterna</strong>. Esta estructura fue la que permitió al cristianismo explicar la salvación y la trascendencia.</p>
+                        </div>
+                        <div class="p-10 bg-slate-900 border border-cyan-900/50 rounded-3xl">
+                            <h4 class="text-white font-bold mb-6 text-xl">El Motor de Aristóteles</h4>
+                            <p class="text-lg leading-relaxed">Aristóteles dedujo que todo movimiento requiere una causa primera que no sea movida por nada más. Este concepto del <strong>Primer Motor Inmóvil</strong> dio a la fe cristiana el sustento racional para defender la existencia de Dios ante el intelecto pagano.</p>
+                        </div>
+                    </div>
+
+                    <div class="image-box">
+                        <img src="capitulo4.jpg" alt="Imagen Capítulo 4: Bustos de filósofos griegos" onerror="this.parentElement.innerHTML='<div class=\'image-placeholder-info\'>Error al cargar capitulo4.jpg<br><small>Asegúrate de que la imagen está en la misma carpeta que el archivo HTML.</small></div>'">
+                        <div class="image-caption">Atenas: El laboratorio intelectual donde nació la razón que daría estructura a la teología cristiana.</div>
+                    </div>
+
+                    <p>Con las conquistas de Alejandro Magno, el griego se convirtió en el idioma de la cultura. Cuando el evangelio de Juan fue escrito para los gentiles, utilizó la palabra de los filósofos: <strong>"En el principio era el Logos"</strong>. Fue la fusión definitiva entre el monoteísmo de Jerusalén y la lógica de Atenas.</p>
+                </div>
+            </div>
+
+            <!-- MODULO 5 -->
+            <div id="mod5" class="chapter">
+                <span class="text-cyan-500 font-mono tracking-widest text-sm uppercase mb-6 block">Capítulo V</span>
+                <h2 class="text-6xl font-bold mb-14 text-white">El Evento de la Historia</h2>
+                <div class="font-serif-text text-xl leading-relaxed text-zinc-300 space-y-12 text-justify">
+                    <p>En el siglo I d.C., Judea era un polvorín bajo la ocupación romana. En este contexto, surge Jesús de Nazaret. Ante la pregunta recurrente sobre su historicidad, el consenso académico es rotundo: Jesús fue una figura real. No solo lo afirman los textos bíblicos, sino fuentes romanas y judías imparciales que confirman los datos básicos de su vida.</p>
+                    
+                    <ul class="list-disc list-inside space-y-6 text-zinc-400 ml-6">
+                        <li><strong>Tácito (Anales XV.44):</strong> Confirma que Cristo fue ejecutado por Poncio Pilato durante el reinado de Tiberio.</li>
+                        <li><strong>Flavio Josefo (Antigüedades):</strong> Relata la ejecución de "Santiago, el hermano de Jesús, llamado Cristo".</li>
+                        <li><strong>Plinio el Joven:</strong> Describe a las communities cristianas que cantan himnos a Cristo "como a un dios".</li>
+                    </ul>
+
+                    <div class="image-box">
+                        <img src="capitulo5.jpg" alt="Imagen Capítulo 5: La Cruz" onerror="this.parentElement.innerHTML='<div class=\'image-placeholder-info\'>Error al cargar capitulo5.jpg<br><small>Asegúrate de que la imagen está en la misma carpeta que el archivo HTML.</small></div>'">
+                        <div class="image-caption">El Calvario: El momento en que un evento local de ejecución se convirtió en el eje de la historia occidental.</div>
+                    </div>
+
+                    <h4 class="text-3xl text-white font-bold mb-8">El Genio de Pablo de Tarso</h4>
+                    <p>Si Jesús fue la semilla, Pablo fue el arquitecto. Como fariseo educado y ciudadano romano, Pablo tradujo el mensaje judío al lenguaje platónico y aristotélico. Eliminó las barreras tribales (circuncisión, dieta) para que la fe fuera <strong>Universal (Católica)</strong>, ofreciendo una dignidad absoluta a esclavos y mujeres en un mundo romano extremadamente desigual.</p>
+                    
+                    <div class="analysis-card">
+                        <h4 class="text-cyan-400 font-bold mb-6 text-2xl">¿Por qué triunfó el cristianismo?</h4>
+                        <p class="text-xl">En un imperio donde el 1% lo poseía todo, el mensaje de que "el Dios creador se hizo pobre y sufrió contigo" fue un imán para las masas. La red de compasión mutua durante las grandes pestes antoninas, donde los cristianos cuidaban a los enfermos a riesgo de su vida, fue una propaganda más poderosa que cualquier ejército.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODULO 6 -->
+            <div id="mod6" class="chapter">
+                <span class="text-cyan-500 font-mono tracking-widest text-sm uppercase mb-6 block">Capítulo VI</span>
+                <h2 class="text-6xl font-bold mb-14 text-white">La Unidad del Desierto</h2>
+                <div class="font-serif-text text-xl leading-relaxed text-zinc-300 space-y-12 text-justify">
+                    <p>En el siglo VII d.C., en el vacío de poder de Arabia, surgió el Islam. Mahoma no pretendía fundar una nueva fe, sino restaurar el monoteísmo de Abraham que, según él, judíos y cristianos habían corrompido. Sin embargo, su origen marcó la diferencia fundamental que hoy define el choque cultural con Occidente.</p>
+                    <p>El cristianismo nació perseguido por el Estado, lo que forzó la distinción entre "lo que es de César y lo que es de Dios". El Islam nació como un <strong>proyecto estatal de unificación tribal</strong>. Mahoma fue profeta, pero también juez, general y jefe de gobierno. En el ADN islámico, la fe y la ley civil (<strong>Sharía</strong>) son una sola entidad indivisible.</p>
+                    
+                    <div class="image-box">
+                        <img src="capitulo6.jpg" alt="Imagen Capítulo 6: Caligrafía Árabe" onerror="this.parentElement.innerHTML='<div class=\'image-placeholder-info\'>Error al cargar capitulo6.jpg<br><small>Asegúrate de que la imagen está en la misma carpeta que el archivo HTML.</small></div>'">
+                        <div class="image-caption">Islam: Un sistema totalizador que integra lo sagrado y lo civil en una sola arquitectura de vida.</div>
+                    </div>
+
+                    <h4 class="text-3xl text-white font-bold mb-8">El Filtro de la Ilustración</h4>
+                    <p>Occidente es hoy secularizado no por un mandato cristiano, sino porque siglos de guerras religiosas y el movimiento de la Ilustración obligaron a la fe a retirarse a la esfera privada. El mundo islámico, por razones geopolíticas complejas, no vivió ese proceso de "secularización", manteniendo la visión de una sociedad regida íntegramente por mandatos divinos públicos.</p>
+                </div>
+            </div>
+
+            <!-- MODULO 7 -->
+            <div id="mod7" class="chapter">
+                <span class="text-cyan-500 font-mono tracking-widest text-sm uppercase mb-6 block">Capítulo VII</span>
+                <h2 class="text-6xl font-bold mb-14 text-white">El Retorno al Sentido</h2>
+                <div class="font-serif-text text-xl leading-relaxed text-zinc-300 space-y-12 text-justify">
+                    <p>Llegamos a la Modernidad. Copérnico nos sacó del centro físico del universo; Darwin explicó nuestra complejidad biológica sin necesidad de un diseñador. La ciencia se ha vuelto tan eficaz explicando el <strong>CÓMO</strong> de la materia que nos ha hecho olvidar el <strong>POR QUÉ</strong> de la existencia.</p>
+                    <p>Nietzsche advirtió que al "matar" la idea de Dios, Occidente perdía la base de sus valores absolutos, cayendo en el <strong>Nihilismo</strong>. El siglo XX fue el gran laboratorio de lo que sucede cuando ideologías humanas intentan llenar ese vacío sagrado. Sin embargo, en el siglo XXI, el buscador de la verdad descubre que un mundo puramente material es insuficiente para sostener la Justicia, el Amor y el Propósito.</p>
+                    
+                    <div class="image-box">
+                        <img src="capitulo7.jpg" alt="Imagen Capítulo 7: Mirando a las estrellas" onerror="this.parentElement.innerHTML='<div class=\'image-placeholder-info\'>Error al cargar capitulo7.jpg<br><small>Asegúrate de que la imagen está en la misma carpeta que el archivo HTML.</small></div>'">
+                        <div class="image-caption">El Círculo se Cierra: Cuando la razón llega a sus límites, la pregunta por el Logos resurge con más fuerza.</div>
+                    </div>
+
+                    <div class="p-16 bg-cyan-900/10 rounded-[4rem] border-2 border-cyan-500/30 text-center">
+                        <h4 class="text-4xl font-bold blue-gradient-text mb-10 italic">Epílogo: La Fe de la Razón</h4>
+                        <p class="italic text-zinc-400 text-2xl leading-relaxed">"Su viaje hacia el entendimiento le ha llevado a descubrir que Dios no es una respuesta mágica, sino la arquitectura más profunda de nuestra especie para no caer en el abismo del sinsentido. Esta es la <strong>Fe Post-Crítica</strong>: una fe que conoce la historia, que acepta la ciencia, pero que reconoce que solo a través del <strong>Logos</strong> —la Razón hecha sentido— la vida humana puede ser verdaderamente plena."</p>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        function showChapter(id) {
+            // Ocultar todos los capítulos en pantalla
+            document.querySelectorAll('.chapter').forEach(ch => ch.classList.remove('active'));
+            // Quitar clase activa de los items de navegación
+            document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+            
+            // Mostrar capítulo seleccionado
+            document.getElementById(id).classList.add('active');
+            
+            // Resaltar item de navegación
+            const navItems = document.querySelectorAll('.nav-item');
+            const chapters = ['intro', 'mod1', 'mod2', 'mod3', 'mod4', 'mod5', 'mod6', 'mod7'];
+            const index = chapters.indexOf(id);
+            if (index !== -1) {
+                navItems[index].classList.add('active');
+            }
+
+            // Scroll al inicio del contenido
+            document.querySelector('.content-area').scrollTop = 0;
+        }
+    </script>
+</body>
+</html>
